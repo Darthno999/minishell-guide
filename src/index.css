@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { min-height: 100vh; }
+  
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #1a1a2e; }
+  ::-webkit-scrollbar-thumb { background: #333360; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #6C5CE7; }
+}
+
+@layer components {
+  .bento-card {
+    @apply bg-surface-card border border-surface-border rounded-2xl p-6 
+           shadow-card transition-all duration-200 ease-out;
+  }
+  .bento-card:hover {
+    @apply shadow-card-hover -translate-y-0.5;
+  }
+  .bento-card:active {
+    @apply translate-y-0 shadow-card;
+  }
+  .accent-gradient {
+    background: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+  }
+  .accent-text {
+    @apply text-accent;
+  }
+  .tag {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-accent-glow text-accent-light border border-accent/20;
+  }
+  .input-field {
+    @apply w-full bg-surface border border-surface-border rounded-xl px-4 py-3
+           text-text-primary font-mono text-sm focus:outline-none focus:border-accent
+           focus:ring-1 focus:ring-accent/30 transition-colors placeholder:text-text-muted;
+  }
+  .btn-primary {
+    @apply px-5 py-2.5 bg-accent text-white font-semibold rounded-xl
+           hover:bg-accent-dark active:scale-95 transition-all duration-150
+           shadow-glow hover:shadow-lg;
+  }
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-surface-hover text-text-primary font-medium rounded-xl
+           border border-surface-border hover:border-accent/40 active:scale-95
+           transition-all duration-150;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-text-primary mb-1;
+  }
+  .section-subtitle {
+    @apply text-text-secondary text-sm mb-6;
+  }
+}
